@@ -61,21 +61,13 @@ export default definePreset(Material, {
                     hoverColor: '#6C86E2',
                     activeColor: '#314692'
                 },
-                // INVERTED surface ramp (dark→light) — exact legacy literals (L3). 950 clamped (L6).
-                surface: {
-                    0: '#121212',
-                    50: '#2a2a2a',
-                    100: '#414141',
-                    200: '#595959',
-                    300: '#717171',
-                    400: '#898989',
-                    500: '#a0a0a0',
-                    600: '#b8b8b8',
-                    700: '#d0d0d0',
-                    800: '#e7e7e7',
-                    900: '#ffffff',
-                    950: '#ffffff'
-                },
+                // NOTE: the surface PALETTE is NOT overridden. Material's dark scheme references
+                // the HIGH surface stops ({surface.900/950}) for backgrounds and the LOW stops
+                // ({surface.0}) for text — i.e. it expects a normal light→dark ramp. The legacy
+                // `--surface-*` ramp was inverted, but the app ground comes from app CSS
+                // (body{background:#111}) and nothing references {surface.N}, so we let Material's
+                // ramp stand and pin the specific dark backgrounds below to the legacy literals.
+                // (Inverting the palette flips every {surface.900}-derived background to white.)
                 // LITERAL, not color-mix (L5/L7).
                 highlight: {
                     background: 'rgba(159, 168, 218, 0.16)',
@@ -101,8 +93,20 @@ export default definePreset(Material, {
                     color: '{text.color}',
                     hoverColor: '{text.color}'
                 },
+                // Inputs/select: legacy oracle pins (#1e1e1e bg, .3 border, .87 text).
+                // Without these, Material dark formField.background={surface.950} renders white.
                 formField: {
-                    borderColor: 'rgba(255, 255, 255, 0.12)',
+                    background: '#1e1e1e',
+                    disabledBackground: 'rgba(255, 255, 255, 0.06)',
+                    filledBackground: '#1e1e1e',
+                    filledHoverBackground: '#1e1e1e',
+                    filledFocusBackground: '#1e1e1e',
+                    borderColor: 'rgba(255, 255, 255, 0.3)',
+                    hoverBorderColor: 'rgba(255, 255, 255, 0.3)',
+                    focusBorderColor: '{primary.color}',
+                    color: 'rgba(255, 255, 255, 0.87)',
+                    disabledColor: 'rgba(255, 255, 255, 0.38)',
+                    placeholderColor: 'rgba(255, 255, 255, 0.6)',
                     // error red #f44435 collapsed from 6 oracle sites (tokenizable win §4c).
                     invalidBorderColor: '#f44435'
                 },
