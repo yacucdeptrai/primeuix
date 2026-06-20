@@ -108,16 +108,37 @@ export default definePreset(Material, {
                     disabledColor: 'rgba(255, 255, 255, 0.38)',
                     placeholderColor: 'rgba(255, 255, 255, 0.6)',
                     // error red #f44435 collapsed from 6 oracle sites (tokenizable win §4c).
-                    invalidBorderColor: '#f44435'
+                    invalidBorderColor: '#f44435',
+                    // Tier-3: muted field icon + float label = legacy .6 (Material dark is
+                    // {surface.400} #a1a1aa). floatLabelFocusColor stays {primary.color}.
+                    iconColor: 'rgba(255, 255, 255, 0.6)',
+                    floatLabelColor: 'rgba(255, 255, 255, 0.6)',
+                    floatLabelActiveColor: 'rgba(255, 255, 255, 0.6)',
+                    floatLabelInvalidColor: '#f44435'
                 },
                 overlay: {
                     select: { background: '#262626', borderColor: '#262626', color: '{text.color}' },
                     popover: { background: '#262626', borderColor: '#262626', color: '{text.color}' },
                     modal: { background: '#262626', borderColor: '#262626', color: '{text.color}' }
+                },
+                // Tier-3 muted-icon + hover-tint fidelity. Material dark paints menu/list/field
+                // icons with the zinc ramp ({surface.400} #a1a1aa) and hover with solid greys
+                // ({surface.700/800}); legacy md-dark-indigo uses white-alpha (.6 icons, .04 hover).
+                // Pinned against the oracle so the un-layered md-dark-indigo-custom.css color
+                // overrides become redundant (the load-bearing oracle can be slimmed/dropped).
+                list: {
+                    option: {
+                        focusBackground: 'rgba(255, 255, 255, 0.04)',
+                        icon: { color: 'rgba(255, 255, 255, 0.6)', focusColor: 'rgba(255, 255, 255, 0.6)' }
+                    }
+                },
+                navigation: {
+                    item: {
+                        focusBackground: 'rgba(255, 255, 255, 0.04)',
+                        icon: { color: 'rgba(255, 255, 255, 0.6)', focusColor: 'rgba(255, 255, 255, 0.6)', activeColor: 'rgba(255, 255, 255, 0.6)' }
+                    },
+                    submenuIcon: { color: 'rgba(255, 255, 255, 0.6)', focusColor: 'rgba(255, 255, 255, 0.6)', activeColor: 'rgba(255, 255, 255, 0.6)' }
                 }
-                // Tier-3 per-component token fidelity (navigation.item.activeBackground,
-                // progressspinner.color, tabs.tabList.borderColor, toggleswitch/colorpicker sizing)
-                // is refined against the render harness in Stage C — NOT authored blind here.
             }
         }
     },
@@ -151,6 +172,45 @@ export default definePreset(Material, {
             },
             focusRing: {
                 width: '0'
+            },
+            // Tier-3: legacy secondary/text/outlined buttons are WHITE text on warm greys,
+            // not Material's zinc ({surface.300/400} #d4d4d8/#a1a1aa on {surface.600/700/800}).
+            // Pinned to the oracle: secondary solid #464646→#575757→#7A7A7A, text/outlined
+            // transparent with white-alpha hover/active (.08/.18), all text #ffffff.
+            colorScheme: {
+                dark: {
+                    root: {
+                        secondary: {
+                            background: '#464646',
+                            hoverBackground: '#575757',
+                            activeBackground: '#7A7A7A',
+                            borderColor: '#464646',
+                            hoverBorderColor: '#575757',
+                            activeBorderColor: '#7A7A7A',
+                            color: '#ffffff',
+                            hoverColor: '#ffffff',
+                            activeColor: '#ffffff'
+                        }
+                    },
+                    text: {
+                        secondary: {
+                            hoverBackground: 'rgba(255, 255, 255, 0.08)',
+                            activeBackground: 'rgba(255, 255, 255, 0.18)',
+                            color: '#ffffff'
+                        }
+                    },
+                    outlined: {
+                        secondary: {
+                            hoverBackground: 'rgba(255, 255, 255, 0.08)',
+                            activeBackground: 'rgba(255, 255, 255, 0.18)',
+                            borderColor: 'transparent',
+                            color: '#ffffff'
+                        },
+                        plain: {
+                            borderColor: '#ffffff'
+                        }
+                    }
+                }
             }
         } as Record<string, unknown>,
         // P-3: page ground shows through the tabs — transparent tablist + tabpanel
