@@ -120,5 +120,49 @@ export default definePreset(Material, {
                 // is refined against the render harness in Stage C — NOT authored blind here.
             }
         }
+    },
+
+    // COMPONENT overrides — additive, deep-merged onto Material's component presets
+    // (strict superset; no existing Material value is changed). Explicit pins so the
+    // ktt45678 alt-components resolve their tokens without consumer !important band-aids.
+    components: {
+        // P-1: range/handle bg pinned to {primary.color} so SliderAlt resolves them
+        // (Material base already maps these, but pinning here lets daplex drop its
+        // styles.scss !important override on .p-slider-range / .p-slider-handle).
+        slider: {
+            range: {
+                background: '{primary.color}'
+            },
+            handle: {
+                background: '{primary.color}'
+            }
+        },
+        // P-2: box-only focus — focus ring width 0 (explicit, glyph/border-only focus).
+        // Button reads {focus.ring.width}; pinning button.focusRing.width:'0' makes it
+        // explicit at the component leaf regardless of semantic default.
+        // P-4: dark icon-glyph guard. button.icon.color has no PrimeUIX type leaf, but the
+        // themes serializer emits one CSS var per leaf → this yields --p-button-icon-color,
+        // the alt home daplex's .app-icon-btn consumes (the button agent also lands a
+        // BaseStyle fallback; both are fine). Cast on the button leaf only — the extra
+        // `icon` key is intentional and TS-unknown; every other override stays strict-typed.
+        button: {
+            icon: {
+                color: '{text.color}'
+            },
+            focusRing: {
+                width: '0'
+            }
+        } as Record<string, unknown>,
+        // P-3: page ground shows through the tabs — transparent tablist + tabpanel
+        // backgrounds (Material maps both to {content.background}; pin transparent here).
+        // NOTE: PrimeUIX section is `tabpanel` (singular), not `tabpanels`.
+        tabs: {
+            tablist: {
+                background: 'transparent'
+            },
+            tabpanel: {
+                background: 'transparent'
+            }
+        }
     }
 });
