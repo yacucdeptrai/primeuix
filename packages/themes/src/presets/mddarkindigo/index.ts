@@ -49,6 +49,7 @@ export default definePreset(Material, {
             950: '#2b2e40'
         },
         // --border-radius:4px == border.radius.sm
+        // --border-radius:4px == border.radius.sm
         formField: { borderRadius: '{border.radius.sm}' },
         content: { borderRadius: '{border.radius.sm}' },
         // --focus-ring:none — Material base focusRing is already none; no override needed.
@@ -158,6 +159,52 @@ export default definePreset(Material, {
                 background: '{primary.color}'
             }
         },
+        // Tag — legacy oracle: white text on warm/brand grounds, 4px radius, .75rem.
+        // Material dark renders secondary as zinc ({surface.800}/{surface.300}) pills and
+        // primary text as {primary.contrast.color} dark; pin the oracle literals.
+        tag: {
+            root: {
+                fontSize: '0.75rem',
+                padding: '0.25rem 0.4rem',
+                borderRadius: '{border.radius.sm}'
+            },
+            colorScheme: {
+                dark: {
+                    primary: { background: '{primary.color}', color: '#ffffff' },
+                    secondary: { background: '#464646', color: '#ffffff' },
+                    success: { background: '#268C40', color: '#ffffff' },
+                    info: { background: '#9750DD', color: '#ffffff' },
+                    warn: { background: '#F57C00', color: '#ffffff' },
+                    danger: { background: '#EF4444', color: '#ffffff' }
+                }
+            }
+        },
+        // Datatable cell/header borders: legacy oracle #404040; Material dark uses {surface.800}
+        // (#27272a zinc). Pin the oracle grey.
+        datatable: {
+            colorScheme: {
+                dark: {
+                    root: { borderColor: '#404040' }
+                }
+            }
+        },
+        // Chip — legacy oracle: white-alpha .12 ground, .87 text, NO vertical padding (height = the
+        // label's 24px line — the `.p-chip-sm` chips read ~24px). Material dark uses {surface.700}
+        // zinc + {surface.0} white + 0.75rem paddingY (→ a 48px-tall chip). Pin the oracle values.
+        chip: {
+            root: {
+                paddingX: '0.75rem',
+                paddingY: '0'
+            },
+            colorScheme: {
+                dark: {
+                    root: {
+                        background: 'rgba(255, 255, 255, 0.12)',
+                        color: 'rgba(255, 255, 255, 0.87)'
+                    }
+                }
+            }
+        },
         // P-2: box-only focus — focus ring width 0 (explicit, glyph/border-only focus).
         // Button reads {focus.ring.width}; pinning button.focusRing.width:'0' makes it
         // explicit at the component leaf regardless of semantic default.
@@ -180,6 +227,15 @@ export default definePreset(Material, {
             colorScheme: {
                 dark: {
                     root: {
+                        // Primary/filled buttons: legacy oracle uses WHITE label text on the
+                        // #526ED3 ground. Material maps it to {primary.contrast.color} (#121212),
+                        // which is 3.98:1 on #526ED3 — fails WCAG AA. Pin white (4.60:1). bg stays
+                        // {primary.color} (Material default already correct).
+                        primary: {
+                            color: '#ffffff',
+                            hoverColor: '#ffffff',
+                            activeColor: '#ffffff'
+                        },
                         secondary: {
                             background: '#464646',
                             hoverBackground: '#575757',
@@ -190,6 +246,25 @@ export default definePreset(Material, {
                             color: '#ffffff',
                             hoverColor: '#ffffff',
                             activeColor: '#ffffff'
+                        },
+                        // Severity buttons (info/success/danger — the only severities the app uses):
+                        // legacy oracle colours on white text. Material's dark defaults differ (e.g.
+                        // info is light-blue #29B6F6 with dark text), so without the oracle they change
+                        // hue. Pinned to the oracle so all buttons keep their colour after the cutover.
+                        info: {
+                            background: '#9750DD', hoverBackground: '#7828C8', activeBackground: '#571D91',
+                            borderColor: '#9750DD', hoverBorderColor: '#7828C8', activeBorderColor: '#571D91',
+                            color: '#ffffff', hoverColor: '#ffffff', activeColor: '#ffffff'
+                        },
+                        success: {
+                            background: '#268C40', hoverBackground: '#2CA049', activeBackground: '#217837',
+                            borderColor: '#268C40', hoverBorderColor: '#2CA049', activeBorderColor: '#217837',
+                            color: '#ffffff', hoverColor: '#ffffff', activeColor: '#ffffff'
+                        },
+                        danger: {
+                            background: '#EF4444', hoverBackground: '#C62828', activeBackground: '#C62828',
+                            borderColor: '#EF4444', hoverBorderColor: '#C62828', activeBorderColor: '#C62828',
+                            color: '#ffffff', hoverColor: '#ffffff', activeColor: '#ffffff'
                         }
                     },
                     text: {
